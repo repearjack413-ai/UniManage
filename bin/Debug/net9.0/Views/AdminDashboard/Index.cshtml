@@ -1,0 +1,87 @@
+@model UniManage.ViewModels.AdminDashboardViewModel
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="mb-4">
+    <h1 class="page-title">Administrator Dashboard</h1>
+    <p class="text-secondary mb-0">System-wide overview of users, courses, enrollments, submissions, and activity logs.</p>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4 col-xl-2">
+        <div class="summary-card p-3">
+            <div class="summary-label">Students</div>
+            <div class="summary-value">@Model.StudentCount</div>
+        </div>
+    </div>
+    <div class="col-md-4 col-xl-2">
+        <div class="summary-card p-3">
+            <div class="summary-label">Lecturers</div>
+            <div class="summary-value">@Model.LecturerCount</div>
+        </div>
+    </div>
+    <div class="col-md-4 col-xl-2">
+        <div class="summary-card p-3">
+            <div class="summary-label">Courses</div>
+            <div class="summary-value">@Model.CourseCount</div>
+        </div>
+    </div>
+    <div class="col-md-4 col-xl-2">
+        <div class="summary-card p-3">
+            <div class="summary-label">Enrollments</div>
+            <div class="summary-value">@Model.EnrollmentCount</div>
+        </div>
+    </div>
+    <div class="col-md-4 col-xl-2">
+        <div class="summary-card p-3">
+            <div class="summary-label">Assignments</div>
+            <div class="summary-value">@Model.AssignmentCount</div>
+        </div>
+    </div>
+    <div class="col-md-4 col-xl-2">
+        <div class="summary-card p-3">
+            <div class="summary-label">Submissions</div>
+            <div class="summary-value">@Model.SubmissionCount</div>
+        </div>
+    </div>
+</div>
+
+<div class="content-card p-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="section-title mb-0">Recent System Logs</h2>
+        <span class="badge text-bg-light">Latest activity</span>
+    </div>
+    @if (Model.RecentLogs == null || Model.RecentLogs.Count == 0)
+    {
+        <div class="empty-state text-center py-5 px-4">
+            <div class="empty-state-icon"><i class="bi bi-journal-text"></i></div>
+            <h2 class="h5 fw-semibold mb-2">No recent logs</h2>
+            <p class="text-secondary mb-0">System activity will appear here once users begin interacting with the platform.</p>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th>Action</th>
+                        <th>Details</th>
+                        <th>Created At</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var log in Model.RecentLogs)
+                    {
+                        <tr>
+                            <td><span class="badge text-bg-primary">@log.Action</span></td>
+                            <td>@log.Details</td>
+                            <td>@log.CreatedAt.ToString("dd MMM yyyy HH:mm")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

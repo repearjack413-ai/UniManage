@@ -1,0 +1,122 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Code\\UniManage\\UniManage\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{13B88D51-CA0B-28B8-B7C5-24530FBCCDCA}|UniManage.csproj|c:\\code\\unimanage\\unimanage\\unimanage.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{13B88D51-CA0B-28B8-B7C5-24530FBCCDCA}|UniManage.csproj|solutionrelative:unimanage.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{13B88D51-CA0B-28B8-B7C5-24530FBCCDCA}|UniManage.csproj|c:\\code\\unimanage\\unimanage\\readme.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}",
+      "RelativeMoniker": "D:0:0:{13B88D51-CA0B-28B8-B7C5-24530FBCCDCA}|UniManage.csproj|solutionrelative:readme.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{13B88D51-CA0B-28B8-B7C5-24530FBCCDCA}|UniManage.csproj|c:\\code\\unimanage\\unimanage\\user_manual.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}",
+      "RelativeMoniker": "D:0:0:{13B88D51-CA0B-28B8-B7C5-24530FBCCDCA}|UniManage.csproj|solutionrelative:user_manual.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{13B88D51-CA0B-28B8-B7C5-24530FBCCDCA}|UniManage.csproj|c:\\code\\unimanage\\unimanage\\installation_guide.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}",
+      "RelativeMoniker": "D:0:0:{13B88D51-CA0B-28B8-B7C5-24530FBCCDCA}|UniManage.csproj|solutionrelative:installation_guide.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{13B88D51-CA0B-28B8-B7C5-24530FBCCDCA}|UniManage.csproj|c:\\code\\unimanage\\unimanage\\settings.visualstudio.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{13B88D51-CA0B-28B8-B7C5-24530FBCCDCA}|UniManage.csproj|solutionrelative:settings.visualstudio.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{13B88D51-CA0B-28B8-B7C5-24530FBCCDCA}|UniManage.csproj|c:\\code\\unimanage\\unimanage\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{13B88D51-CA0B-28B8-B7C5-24530FBCCDCA}|UniManage.csproj|solutionrelative:appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "UniManage",
+              "DocumentMoniker": "C:\\Code\\UniManage\\UniManage\\UniManage.csproj",
+              "RelativeDocumentMoniker": "UniManage.csproj",
+              "ToolTip": "C:\\Code\\UniManage\\UniManage\\UniManage.csproj",
+              "RelativeToolTip": "UniManage.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-05-31T03:05:02.934Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "USER_MANUAL.md",
+              "DocumentMoniker": "C:\\Code\\UniManage\\UniManage\\USER_MANUAL.md",
+              "RelativeDocumentMoniker": "USER_MANUAL.md",
+              "ToolTip": "C:\\Code\\UniManage\\UniManage\\USER_MANUAL.md",
+              "RelativeToolTip": "USER_MANUAL.md",
+              "ViewState": "AgIAABgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-05-31T02:35:22.367Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "settings.VisualStudio.json",
+              "DocumentMoniker": "C:\\Code\\UniManage\\UniManage\\settings.VisualStudio.json",
+              "RelativeDocumentMoniker": "settings.VisualStudio.json",
+              "ToolTip": "C:\\Code\\UniManage\\UniManage\\settings.VisualStudio.json",
+              "RelativeToolTip": "settings.VisualStudio.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-05-31T02:26:54.803Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Code\\UniManage\\UniManage\\appsettings.json",
+              "RelativeDocumentMoniker": "appsettings.json",
+              "ToolTip": "C:\\Code\\UniManage\\UniManage\\appsettings.json",
+              "RelativeToolTip": "appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-05-31T02:16:26.198Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "INSTALLATION_GUIDE.md",
+              "DocumentMoniker": "C:\\Code\\UniManage\\UniManage\\INSTALLATION_GUIDE.md",
+              "RelativeDocumentMoniker": "INSTALLATION_GUIDE.md",
+              "ToolTip": "C:\\Code\\UniManage\\UniManage\\INSTALLATION_GUIDE.md",
+              "RelativeToolTip": "INSTALLATION_GUIDE.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-05-31T02:16:26.686Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "README.md",
+              "DocumentMoniker": "C:\\Code\\UniManage\\UniManage\\README.md",
+              "RelativeDocumentMoniker": "README.md",
+              "ToolTip": "C:\\Code\\UniManage\\UniManage\\README.md",
+              "RelativeToolTip": "README.md",
+              "ViewState": "AgIAADAAAAAAAAAAAAAAADIAAAB0AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-05-31T02:15:56.101Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

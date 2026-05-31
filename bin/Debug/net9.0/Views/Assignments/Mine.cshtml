@@ -1,0 +1,77 @@
+@model IReadOnlyList<UniManage.ViewModels.AssignmentSummaryViewModel>
+@{
+    ViewData["Title"] = "My Assignments";
+}
+
+<div class="content-card p-4">
+    <div class="table-toolbar">
+        <div>
+            <h1 class="page-title mb-1">My Assignments</h1>
+            <p class="text-secondary mb-0">Assignments from your enrolled courses. Each assignment accepts one submission only.</p>
+        </div>
+    </div>
+    @if (Model.Count == 0)
+    {
+        <div class="empty-state text-center py-5 px-4">
+            <div class="empty-state-icon"><i class="bi bi-clipboard-check"></i></div>
+            <h2 class="h5 fw-semibold mb-2">No assignments available</h2>
+            <p class="text-secondary mb-0">You will see assignments here after enrolling in courses.</p>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th>Assignment</th>
+                        <th>Course</th>
+                        <th>Deadline</th>
+                        <th>Status</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var assignment in Model)
+                    {
+                        var statusClass = assignment.HasSubmission
+                            ? "text-bg-success"
+                            : assignment.IsLate
+                                ? "text-bg-warning"
+                                : "text-bg-light";
+
+                        <tr>
+                            <td>
+                                <div class="fw-semibold">@assignment.Title</div>
+                                @if (!string.IsNullOrWhiteSpace(assignment.CourseTitle))
+                                {
+                                    <div class="text-secondary small">@assignment.CourseTitle</div>
+                                }
+                            </td>
+                            <td>@assignment.CourseCode</td>
+                            <td>
+                                <div>@assignment.Deadline.ToString("dd MMM yyyy HH:mm")</div>
+                                <div class="text-secondary small">@((assignment.IsLate && !assignment.HasSubmission) ? "Deadline passed, late submission still available" : "Submission window open")</div>
+                            </td>
+                            <td>
+                                <span class="badge @statusClass">@assignment.Status</span>
+                            </td>
+                            <td class="text-nowrap">
+                                @if (assignment.HasSubmission)
+                                {
+                                    <span class="badge text-bg-success-subtle border border-success-subtle text-success-emphasis px-3 py-2">Submitted</span>
+                                }
+                                else
+                                {
+                                    <a class="btn btn-sm btn-primary" asp-controller="Submissions" asp-action="Submit" asp-route-assignmentId="@assignment.AssignmentId">
+                                        <i class="bi bi-upload me-1"></i>Submit
+                                    </a>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

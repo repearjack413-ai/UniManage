@@ -1,0 +1,30 @@
+@model ErrorViewModel
+@{
+    ViewData["Title"] = "Error";
+}
+
+<div class="content-card p-4">
+    <div class="table-toolbar">
+        <div>
+            <h1 class="page-title mb-1">An error occurred</h1>
+            <p class="text-secondary mb-0">Something went wrong while processing your request.</p>
+        </div>
+        <span class="badge text-bg-light border">Friendly error page</span>
+    </div>
+
+    <div class="alert alert-danger border-0 mb-4">
+        Please try the action again. If the problem persists, return to the dashboard and continue from there.
+    </div>
+
+    @if (Model.ShowRequestId)
+    {
+        <div class="summary-card p-3 mb-4">
+            <div class="summary-label">Request ID</div>
+            <div class="fw-semibold"><code>@Model.RequestId</code></div>
+        </div>
+    }
+
+    <p class="text-secondary mb-0">
+        In development mode, more detailed exception information may be shown for debugging.
+    </p>
+</div>

@@ -1,0 +1,93 @@
+@{
+    ViewData["Title"] = "Privacy Policy";
+}
+
+<div class="hero-card p-4 p-lg-5 mb-4 privacy-hero">
+    <span class="badge text-bg-light border mb-3">Privacy and data use</span>
+    <h1 class="page-title mb-3">@ViewData["Title"]</h1>
+    <p class="text-secondary mb-0">
+        UniManage stores academic and account data only for authentication, course management, assignment submission, grading, messaging, and reporting within the coursework demo. The emphasis is on role-based access and visible accountability rather than collecting anything unnecessary.
+    </p>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="content-card p-4">
+            <h2 class="section-title mb-3">What we store</h2>
+            <div class="feature-list">
+                <div class="feature-row">
+                    <div class="feature-icon"><i class="bi bi-person-badge"></i></div>
+                    <div>
+                        <div class="fw-semibold">Account identity</div>
+                        <div class="text-secondary small">Name, email, role, and profile identifiers needed to sign in and apply authorization rules.</div>
+                    </div>
+                </div>
+                <div class="feature-row">
+                    <div class="feature-icon"><i class="bi bi-journal-text"></i></div>
+                    <div>
+                        <div class="fw-semibold">Academic records</div>
+                        <div class="text-secondary small">Courses, enrollments, assignment submissions, marks, feedback, and message history.</div>
+                    </div>
+                </div>
+                <div class="feature-row">
+                    <div class="feature-icon"><i class="bi bi-shield-lock"></i></div>
+                    <div>
+                        <div class="fw-semibold">Audit and security data</div>
+                        <div class="text-secondary small">System logs and access checks to support accountability during the demo.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="content-card p-4 mt-4">
+            <h2 class="section-title mb-3">What we do not store</h2>
+            <div class="detail-grid">
+                <div class="detail-card p-3">
+                    <div class="summary-label mb-1">Financial data</div>
+                    <div class="fw-semibold">No card details or payment records are part of this coursework system.</div>
+                </div>
+                <div class="detail-card p-3">
+                    <div class="summary-label mb-1">Sensitive profiling</div>
+                    <div class="fw-semibold">No hidden profile scoring or behavioral tracking is used.</div>
+                </div>
+                <div class="detail-card p-3">
+                    <div class="summary-label mb-1">Public exposure</div>
+                    <div class="fw-semibold">Student grades, submissions, and messages stay within the appropriate role scope.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-5">
+        <div class="content-card p-4 mb-4">
+            <h2 class="section-title mb-3">How the data is used</h2>
+            <div class="d-grid gap-3">
+                <div class="summary-card p-3">
+                    <div class="summary-label">Authentication</div>
+                    <div class="fw-semibold">To sign users in securely and show role-specific pages.</div>
+                </div>
+                <div class="summary-card p-3">
+                    <div class="summary-label">Course workflow</div>
+                    <div class="fw-semibold">To support browsing, enrollment, assignment grading, and reporting.</div>
+                </div>
+                <div class="summary-card p-3">
+                    <div class="summary-label">Messages</div>
+                    <div class="fw-semibold">To route academic messages between students and lecturers.</div>
+                </div>
+            </div>
+        </div>
+        <div class="content-card p-4">
+            <h2 class="section-title mb-3">User protections</h2>
+            <ul class="policy-list mb-0">
+                <li class="policy-item">Role-based access, anti-forgery tokens, and server-side validation reduce accidental exposure.</li>
+                <li class="policy-item">Screens are separated by dashboard so each role only sees relevant data and actions.</li>
+                <li class="policy-item">Sensitive records such as grades and submissions are filtered by course and ownership rules.</li>
+                <li class="policy-item">System logs provide traceability for administrative actions during the demo.</li>
+            </ul>
+        </div>
+        <div class="content-card p-4 mt-4">
+            <h2 class="section-title mb-3">Data handling note</h2>
+            <p class="text-secondary mb-0">
+                This application is built for coursework demonstration. It is intended to show secure application structure, not to act as a production privacy policy. If deployed in a real university environment, the policy should be expanded to cover retention, consent, backups, and legal compliance.
+            </p>
+        </div>
+    </div>
+</div>

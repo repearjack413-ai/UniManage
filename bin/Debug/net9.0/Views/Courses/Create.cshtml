@@ -1,0 +1,67 @@
+@model UniManage.ViewModels.CourseFormViewModel
+@{
+    ViewData["Title"] = Model.CourseId.HasValue ? "Edit Course" : "Create Course";
+}
+
+<div class="content-card p-4">
+    <h1 class="page-title mb-1">@ViewData["Title"]</h1>
+    <p class="text-secondary mb-3">Create or update a university course.</p>
+
+    <form asp-action="@(Model.CourseId.HasValue ? "Edit" : "Create")" method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="CourseId" />
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+        <div class="row g-3">
+            <div class="col-md-4">
+                <label asp-for="CourseCode" class="form-label"></label>
+                <input asp-for="CourseCode" class="form-control" />
+                <span asp-validation-for="CourseCode" class="text-danger"></span>
+            </div>
+            <div class="col-md-8">
+                <label asp-for="CourseTitle" class="form-label"></label>
+                <input asp-for="CourseTitle" class="form-control" />
+                <span asp-validation-for="CourseTitle" class="text-danger"></span>
+            </div>
+            <div class="col-12">
+                <label asp-for="Description" class="form-label"></label>
+                <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+            <div class="col-md-3">
+                <label asp-for="Credits" class="form-label"></label>
+                <input asp-for="Credits" class="form-control" type="number" />
+                <span asp-validation-for="Credits" class="text-danger"></span>
+            </div>
+            <div class="col-md-3">
+                <label asp-for="Capacity" class="form-label"></label>
+                <input asp-for="Capacity" class="form-control" type="number" />
+                <span asp-validation-for="Capacity" class="text-danger"></span>
+            </div>
+            <div class="col-md-3">
+                <label asp-for="Semester" class="form-label"></label>
+                <input asp-for="Semester" class="form-control" />
+                <span asp-validation-for="Semester" class="text-danger"></span>
+            </div>
+            <div class="col-md-3">
+                <label asp-for="AcademicYear" class="form-label"></label>
+                <input asp-for="AcademicYear" class="form-control" />
+                <span asp-validation-for="AcademicYear" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="LecturerId" class="form-label"></label>
+                <select asp-for="LecturerId" asp-items="Model.Lecturers" class="form-select"></select>
+                <span asp-validation-for="LecturerId" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="PrerequisiteCourseId" class="form-label"></label>
+                <select asp-for="PrerequisiteCourseId" asp-items="Model.Prerequisites" class="form-select">
+                    <option value="">None</option>
+                </select>
+            </div>
+        </div>
+        <div class="mt-4 d-flex gap-2">
+            <button type="submit" class="btn btn-primary">Save</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+        </div>
+    </form>
+</div>

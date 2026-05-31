@@ -1,0 +1,34 @@
+@model UniManage.ViewModels.GradeSubmissionViewModel
+@{
+    ViewData["Title"] = "Grade Submission";
+}
+
+<div class="content-card p-4">
+    <div class="table-toolbar">
+        <div>
+            <h1 class="page-title mb-1">Grade Submission</h1>
+            <p class="text-secondary mb-0">Enter marks and feedback for the student submission.</p>
+        </div>
+        <span class="badge text-bg-light border">Lecturer action</span>
+    </div>
+
+    <form asp-action="Grade" method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="SubmissionId" />
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+        <div class="mb-3">
+            <label asp-for="MarksAwarded" class="form-label"></label>
+            <input asp-for="MarksAwarded" class="form-control form-control-lg" type="number" step="0.01" />
+            <span asp-validation-for="MarksAwarded" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Feedback" class="form-label"></label>
+            <textarea asp-for="Feedback" class="form-control" rows="6" placeholder="Add strengths, mistakes, or improvement notes."></textarea>
+            <span asp-validation-for="Feedback" class="text-danger"></span>
+        </div>
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary">Save Grade</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+        </div>
+    </form>
+</div>

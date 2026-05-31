@@ -1,0 +1,50 @@
+@model UniManage.ViewModels.MessageFormViewModel
+@{
+    ViewData["Title"] = "Compose Message";
+}
+
+<div class="content-card p-4">
+    <div class="table-toolbar">
+        <div>
+            <h1 class="page-title mb-1">Compose Message</h1>
+            <p class="text-secondary mb-0">Send a message to a lecturer or student in your academic flow.</p>
+        </div>
+        <span class="badge text-bg-light border">Secure internal messaging</span>
+    </div>
+
+    @if (Model.Receivers is null || !Model.Receivers.Any())
+    {
+        <div class="empty-state text-center py-5 px-4 mb-4">
+            <div class="empty-state-icon"><i class="bi bi-person-x"></i></div>
+            <h2 class="h5 fw-semibold mb-2">No eligible recipients</h2>
+            <p class="text-secondary mb-0">You can only message lecturers or students linked to your enrolled courses or teaching load.</p>
+        </div>
+    }
+
+    <form asp-action="Compose" method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="CourseId" />
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+        <div class="mb-3">
+            <label asp-for="ReceiverId" class="form-label"></label>
+            <select asp-for="ReceiverId" asp-items="Model.Receivers" class="form-select form-select-lg">
+                <option value="">Select receiver</option>
+            </select>
+            <span asp-validation-for="ReceiverId" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Subject" class="form-label"></label>
+            <input asp-for="Subject" class="form-control form-control-lg" />
+            <span asp-validation-for="Subject" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Body" class="form-label"></label>
+            <textarea asp-for="Body" class="form-control" rows="8" placeholder="Write your message clearly and include the course context if needed."></textarea>
+            <span asp-validation-for="Body" class="text-danger"></span>
+        </div>
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary">Send</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+        </div>
+    </form>
+</div>

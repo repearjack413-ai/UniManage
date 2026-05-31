@@ -1,0 +1,46 @@
+@model UniManage.ViewModels.AssignmentFormViewModel
+@{
+    ViewData["Title"] = Model.AssignmentId.HasValue ? "Edit Assignment" : "Create Assignment";
+}
+
+<div class="content-card p-4">
+    <h1 class="page-title mb-1">@ViewData["Title"]</h1>
+    <p class="text-secondary mb-3">Manage assignment details for your course.</p>
+
+    <form asp-action="@(Model.AssignmentId.HasValue ? "Edit" : "Create")" method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="AssignmentId" />
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label asp-for="CourseId" class="form-label"></label>
+                <select asp-for="CourseId" asp-items="Model.Courses" class="form-select"></select>
+                <span asp-validation-for="CourseId" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Title" class="form-label"></label>
+                <input asp-for="Title" class="form-control" />
+                <span asp-validation-for="Title" class="text-danger"></span>
+            </div>
+            <div class="col-12">
+                <label asp-for="Description" class="form-label"></label>
+                <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Deadline" class="form-label"></label>
+                <input asp-for="Deadline" class="form-control" type="datetime-local" />
+                <span asp-validation-for="Deadline" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="TotalMarks" class="form-label"></label>
+                <input asp-for="TotalMarks" class="form-control" type="number" />
+                <span asp-validation-for="TotalMarks" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="mt-4 d-flex gap-2">
+            <button type="submit" class="btn btn-primary">Save</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+        </div>
+    </form>
+</div>

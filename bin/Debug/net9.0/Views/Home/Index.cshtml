@@ -1,0 +1,128 @@
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="hero-card p-4 p-lg-5">
+    <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+            <span class="badge rounded-pill text-bg-primary mb-3">University Course Management System</span>
+            <h1 class="display-5 fw-bold mb-3">UniManage keeps course administration, grading, and student communication in one place.</h1>
+            <p class="lead text-secondary mb-4">
+                A role-based academic platform for students, lecturers, and administrators with enrollments, assignments, messages, reports, and dashboards. The layout is tuned for a viva demonstration and for day-to-day reading on smaller screens.
+            </p>
+            <div class="d-flex gap-2 flex-wrap">
+                <a class="btn btn-primary btn-lg" asp-controller="Home" asp-action="About">Explore features</a>
+                <a class="btn btn-outline-primary btn-lg" asp-controller="Home" asp-action="Privacy">Privacy</a>
+            </div>
+        </div>
+        <div class="col-lg-5">
+            <div class="dashboard-card p-4 hero-stat-panel">
+                <div class="section-title mb-3">System Highlights</div>
+                <div class="highlight-grid">
+                    <div class="summary-card p-3 highlight-card">
+                        <div class="summary-label">Role-based dashboards</div>
+                        <div class="fw-semibold">Admin, Lecturer, Student</div>
+                    </div>
+                    <div class="summary-card p-3 highlight-card">
+                        <div class="summary-label">Academic workflow</div>
+                        <div class="fw-semibold">Course enrollment, assignments, grading, messaging</div>
+                    </div>
+                    <div class="summary-card p-3 highlight-card">
+                        <div class="summary-label">Seeded demo accounts</div>
+                        <div class="fw-semibold">Ready for viva demonstration</div>
+                    </div>
+                    <div class="summary-card p-3 highlight-card">
+                        <div class="summary-label">Responsive UI</div>
+                        <div class="fw-semibold">Readable on desktop and mobile</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mt-2">
+    <div class="col-lg-12">
+        <div class="content-card p-4">
+            <div class="d-flex flex-column flex-lg-row align-items-lg-end justify-content-between gap-3 mb-3">
+                <div>
+                    <div class="summary-label mb-1">A more human-feeling campus system</div>
+                    <h2 class="section-title mb-1">Designed for the people using it</h2>
+                    <p class="text-secondary mb-0">The experience now leans on real-world academic scenes, clearer spacing, and cards that read like a university workspace instead of a scaffold template.</p>
+                </div>
+                <a class="btn btn-outline-primary btn-sm" asp-controller="Home" asp-action="About">Learn more</a>
+            </div>
+            <div class="photo-grid">
+                <article class="photo-card">
+                    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80" alt="Students collaborating in a study area" loading="lazy" />
+                    <div class="photo-card-body">
+                        <div class="summary-label">Students</div>
+                        <div class="fw-semibold">Browse courses, submit assignments, and track progress from one dashboard.</div>
+                    </div>
+                </article>
+                <article class="photo-card">
+                    <img src="https://images.unsplash.com/photo-1513258496099-48168024aec0?auto=format&fit=crop&w=1200&q=80" alt="Lecturer teaching in a classroom" loading="lazy" />
+                    <div class="photo-card-body">
+                        <div class="summary-label">Lecturers</div>
+                        <div class="fw-semibold">Manage class activity, review submissions, and return feedback with context.</div>
+                    </div>
+                </article>
+                <article class="photo-card">
+                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1200&q=80" alt="Academic team discussing at a desk" loading="lazy" />
+                    <div class="photo-card-body">
+                        <div class="summary-label">Administration</div>
+                        <div class="fw-semibold">Oversee users, courses, enrollments, logs, and reports from a single control panel.</div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mt-0">
+    <div class="col-lg-8">
+        <div class="content-card p-4 h-100">
+            <div class="section-title mb-3">What a day in UniManage feels like</div>
+            <div class="d-grid gap-3">
+                <div class="story-card">
+                    <div class="story-avatar bg-primary-subtle text-primary"><i class="bi bi-search"></i></div>
+                    <div>
+                        <div class="fw-semibold">A student checks deadlines before class starts.</div>
+                        <div class="text-secondary small">The dashboard highlights upcoming assignments and recent lecturer feedback immediately after login.</div>
+                    </div>
+                </div>
+                <div class="story-card">
+                    <div class="story-avatar bg-info-subtle text-info"><i class="bi bi-clipboard-check"></i></div>
+                    <div>
+                        <div class="fw-semibold">A lecturer grades submissions in sequence.</div>
+                        <div class="text-secondary small">The grading page keeps marks, feedback, and course context together so the workflow stays focused.</div>
+                    </div>
+                </div>
+                <div class="story-card">
+                    <div class="story-avatar bg-success-subtle text-success"><i class="bi bi-building"></i></div>
+                    <div>
+                        <div class="fw-semibold">An administrator reviews the health of the system.</div>
+                        <div class="text-secondary small">Reports, logs, and enrollment counts help them see the course flow without digging through records.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="content-card p-4 h-100">
+            <div class="section-title mb-3">Quick preview</div>
+            <div class="summary-card p-3 mb-3">
+                <div class="summary-label">Responsive UI</div>
+                <div class="fw-semibold">Cards, tables, and forms resize cleanly on smaller screens.</div>
+            </div>
+            <div class="summary-card p-3 mb-3">
+                <div class="summary-label">Human tone</div>
+                <div class="fw-semibold">Supportive labels and clearer helper text reduce the software-demo feel.</div>
+            </div>
+            <div class="summary-card p-3">
+                <div class="summary-label">Public entry</div>
+                <div class="fw-semibold">Home, About, and Privacy stay easy to reach even when signed out.</div>
+            </div>
+        </div>
+    </div>
+</div>

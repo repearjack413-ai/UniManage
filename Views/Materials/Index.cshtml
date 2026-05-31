@@ -1,0 +1,59 @@
+@model IReadOnlyList<UniManage.Models.CourseMaterial>
+@{
+    ViewData["Title"] = "Materials";
+}
+
+<div class="content-card p-4">
+    <div class="table-toolbar">
+        <div>
+            <h1 class="page-title mb-1">Course Materials</h1>
+            <p class="text-secondary mb-0">Uploaded materials for your courses.</p>
+        </div>
+        <a class="btn btn-primary" asp-action="Create"><i class="bi bi-upload me-1"></i>Upload Material</a>
+    </div>
+    @if (Model.Count == 0)
+    {
+        <div class="empty-state text-center py-5 px-4">
+            <div class="empty-state-icon"><i class="bi bi-folder2-open"></i></div>
+            <h2 class="h5 fw-semibold mb-2">No materials uploaded</h2>
+            <p class="text-secondary mb-3">Upload lecture notes, slides, or reading material for your courses.</p>
+            <a class="btn btn-primary" asp-action="Create"><i class="bi bi-upload me-1"></i>Upload Material</a>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Course</th>
+                        <th>Uploaded At</th>
+                        <th>Link</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var material in Model)
+                    {
+                        <tr>
+                            <td><span class="fw-semibold">@material.Title</span></td>
+                            <td>@material.Course?.CourseCode</td>
+                            <td>@material.UploadedAt.ToString("dd MMM yyyy HH:mm")</td>
+                            <td><a href="@material.FilePathOrUrl" class="btn btn-sm btn-outline-primary" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right me-1"></i>Open</a></td>
+                            <td class="text-nowrap">
+                                <div class="table-actions">
+                                    <a class="btn btn-sm btn-outline-secondary" asp-action="Edit" asp-route-id="@material.MaterialId"><i class="bi bi-pencil me-1"></i>Edit</a>
+                                    <form asp-action="Delete" asp-route-id="@material.MaterialId" method="post" class="d-inline">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('Delete this material?');"><i class="bi bi-trash me-1"></i>Delete</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

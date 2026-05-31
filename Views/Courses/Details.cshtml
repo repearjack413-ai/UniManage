@@ -1,0 +1,143 @@
+@model UniManage.ViewModels.CourseDetailsViewModel
+@{
+    ViewData["Title"] = "Course Details";
+}
+
+<div class="content-card p-4">
+    <div class="table-toolbar">
+        <div>
+            <h1 class="page-title mb-1">@Model.CourseCode - @Model.CourseTitle</h1>
+            <p class="text-secondary mb-0">Lecturer: @Model.LecturerName</p>
+        </div>
+        <div class="d-flex align-items-center gap-2 flex-wrap">
+            <span class="badge text-bg-light border">@Model.Semester @Model.AcademicYear</span>
+            @if (User.IsInRole("Student"))
+            {
+                <a asp-controller="Messages" asp-action="Compose" asp-route-courseId="@Model.CourseId" class="btn btn-outline-primary btn-sm">Message Lecturer</a>
+            }
+        </div>
+    </div>
+
+    @if (!string.IsNullOrWhiteSpace(Model.EnrollmentMessage))
+    {
+        <div class="alert alert-warning border-0">@Model.EnrollmentMessage</div>
+    }
+
+    <p class="text-secondary">@Model.Description</p>
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-3"><div class="summary-card p-3"><div class="summary-label">Credits</div><div class="summary-value">@Model.Credits</div></div></div>
+        <div class="col-md-3"><div class="summary-card p-3"><div class="summary-label">Capacity</div><div class="summary-value">@Model.Capacity</div></div></div>
+        <div class="col-md-3"><div class="summary-card p-3"><div class="summary-label">Enrolled</div><div class="summary-value">@Model.EnrolledCount</div></div></div>
+        <div class="col-md-3"><div class="summary-card p-3"><div class="summary-label">Prerequisite</div><div class="summary-value">@(!string.IsNullOrWhiteSpace(Model.PrerequisiteTitle) ? "Yes" : "None")</div></div></div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <div class="content-card p-4 mb-4">
+                <h2 class="section-title mb-3">Assignments</h2>
+                @if (Model.Assignments.Count == 0)
+                {
+                    <div class="empty-state text-center py-4">
+                        <div class="empty-state-icon"><i class="bi bi-file-earmark-text"></i></div>
+                        <p class="text-secondary mb-0">No assignments have been posted for this course yet.</p>
+                    </div>
+                }
+                else
+                {
+                    <div class="table-responsive">
+                        <table class="table align-middle">
+                            <thead>
+                                <tr>
+                                    <th>Assignment</th>
+                                    <th>Deadline</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var assignment in Model.Assignments)
+                                {
+                                    var badgeClass = assignment.HasSubmission
+                                        ? "text-bg-success"
+                                        : assignment.IsLate
+                                            ? "text-bg-warning"
+                                            : "text-bg-light";
+
+                                    <tr>
+                                        <td>@assignment.Title</td>
+                                        <td>@assignment.Deadline.ToString("dd MMM yyyy HH:mm")</td>
+                                        <td><span class="badge @badgeClass">@assignment.Status</span></td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+            </div>
+
+            <div class="content-card p-4">
+                <h2 class="section-title mb-3">Materials</h2>
+                @if (Model.Materials.Count == 0)
+                {
+                    <div class="empty-state text-center py-4">
+                        <div class="empty-state-icon"><i class="bi bi-folder2-open"></i></div>
+                        <p class="text-secondary mb-0">No materials uploaded for this course yet.</p>
+                    </div>
+                }
+                else
+                {
+                    <div class="list-group list-group-flush">
+                        @foreach (var material in Model.Materials)
+                        {
+                            var parts = material.Split(" | ", 2);
+                            <div class="list-group-item px-0 d-flex justify-content-between align-items-center">
+                                <div>
+                                    <div class="fw-semibold">@parts[0]</div>
+                                    <div class="text-secondary small">@parts[1]</div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="content-card p-4 mb-4">
+                <h2 class="section-title mb-3">Course Summary</h2>
+                <div class="d-grid gap-3">
+                    <div class="summary-card p-3">
+                        <div class="summary-label">Current Enrollment</div>
+                        <div class="summary-value">@Model.EnrolledCount / @Model.Capacity</div>
+                    </div>
+                    <div class="summary-card p-3">
+                        <div class="summary-label">Prerequisite</div>
+                        <div class="fw-semibold">@(!string.IsNullOrWhiteSpace(Model.PrerequisiteTitle) ? Model.PrerequisiteTitle : "None required")</div>
+                    </div>
+                </div>
+            </div>
+
+            @if (User.IsInRole("Student"))
+            {
+                if (Model.CanEnroll)
+                {
+                    <div class="content-card p-4">
+                        <h2 class="section-title mb-3">Enroll</h2>
+                        <p class="text-secondary">You can join this course now.</p>
+                        <form asp-action="Enroll" asp-route-id="@Model.CourseId" method="post">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-primary w-100">Enroll in Course</button>
+                        </form>
+                    </div>
+                }
+                else
+                {
+                    <div class="content-card p-4">
+                        <h2 class="section-title mb-3">Enrollment Status</h2>
+                        <p class="text-secondary mb-0">Enrollment is not available right now.</p>
+                    </div>
+                }
+            }
+        </div>
+    </div>
+</div>

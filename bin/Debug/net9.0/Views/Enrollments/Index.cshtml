@@ -1,0 +1,49 @@
+@model IReadOnlyList<UniManage.Models.Enrollment>
+@{
+    ViewData["Title"] = "Enrollments";
+}
+
+<div class="content-card p-4">
+    <div class="table-toolbar">
+        <div>
+            <h1 class="page-title mb-1">All Enrollments</h1>
+            <p class="text-secondary mb-0">Administrative view of all course enrollments.</p>
+        </div>
+    </div>
+    @if (Model.Count == 0)
+    {
+        <div class="empty-state text-center py-5 px-4">
+            <div class="empty-state-icon"><i class="bi bi-people"></i></div>
+            <h2 class="h5 fw-semibold mb-2">No enrollments found</h2>
+            <p class="text-secondary mb-0">Enrollment records will appear here after students join courses.</p>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th>Student</th>
+                        <th>Course</th>
+                        <th class="d-none d-md-table-cell">Lecturer</th>
+                        <th>Status</th>
+                        <th class="d-none d-lg-table-cell">Grade</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var enrollment in Model)
+                    {
+                        <tr>
+                            <td>@enrollment.Student?.FullName</td>
+                            <td>@enrollment.Course?.CourseCode</td>
+                            <td class="d-none d-md-table-cell">@enrollment.Course?.Lecturer?.FullName</td>
+                            <td><span class="badge text-bg-light">@enrollment.Status</span></td>
+                            <td class="d-none d-lg-table-cell">@enrollment.FinalGrade</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

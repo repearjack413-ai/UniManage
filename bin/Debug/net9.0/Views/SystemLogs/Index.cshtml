@@ -1,0 +1,46 @@
+@model IReadOnlyList<UniManage.ViewModels.SystemLogListItemViewModel>
+@{
+    ViewData["Title"] = "System Logs";
+}
+
+<div class="content-card p-4">
+    <div class="table-toolbar">
+        <div>
+            <h1 class="page-title mb-1">System Logs</h1>
+            <p class="text-secondary mb-0">Recent administrative and academic system activity.</p>
+        </div>
+    </div>
+
+    @if (Model.Count == 0)
+    {
+        <div class="empty-state text-center py-5 px-4">
+            <div class="empty-state-icon"><i class="bi bi-journal-text"></i></div>
+            <h2 class="h5 fw-semibold mb-2">No system logs yet</h2>
+            <p class="text-secondary mb-0">Operational events will be recorded here as users interact with the platform.</p>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th>Action</th>
+                        <th>Details</th>
+                        <th>Created</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var log in Model)
+                    {
+                        <tr>
+                            <td><span class="badge text-bg-primary">@log.Action</span></td>
+                            <td>@log.Details</td>
+                            <td>@log.CreatedAt.ToString("dd MMM yyyy HH:mm")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
